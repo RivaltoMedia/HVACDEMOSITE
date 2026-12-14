@@ -123,7 +123,7 @@ p { text-wrap: pretty; }
 .menu-btn[aria-expanded="true"] .m { display: none; }
 .call-short { display: none; }
 
-@media (max-width: 74rem) {
+@media (max-width: 79rem) {
   .header .wrap { gap: .75rem; }
   .header-phone { display: none; }
   .header .btn-request { display: none; }
@@ -156,6 +156,8 @@ p { text-wrap: pretty; }
 .hero-photo { position: relative; min-height: 22rem; overflow: hidden; background: var(--tint); }
 /* Taller than its frame, so the manufacturer's badge at the bottom of the photo is cropped out. */
 .hero-photo img { position: absolute; top: 0; left: 0; width: 100%; height: 122%; object-fit: cover; object-position: 66% 0; }
+/* Sized so "Heating and air," stays on one line beside the photo. */
+.hero h1 { font-size: clamp(2.35rem, 4.7vw, 3.75rem); }
 .hero h1 span { display: block; }
 .status { display: flex; align-items: center; gap: .6rem; font-weight: 500; color: var(--muted); }
 .status .icon { color: var(--accent-dark); }
@@ -440,10 +442,13 @@ html:not(.js) .finder-panel { margin-bottom: 1rem; }
   .checks { grid-template-columns: 1fr; }
   .year-grid span i { display: none; }
   .year-grid span { font-style: normal; }
-  .bar { font-size: .8125rem; padding: .7rem 0; text-align: center; }
-  .bar i { display: none; }
+  .bar { font-size: .8125rem; padding-block: .7rem; }
 }
 .year-grid i { font-style: normal; white-space: pre; }
+@media (max-width: 64rem) {
+  .bar { padding-inline: 0; text-align: center; }
+  .bar i { display: none; }
+}
 
 /* ---------- Contact page ---------- */
 .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; padding-bottom: var(--space-section); }
@@ -508,8 +513,9 @@ html:not(.js) .finder-panel { margin-bottom: 1rem; }
 
 /* ---------- Very small phones ---------- */
 @media (max-width: 22rem) {
-  .header .wrap { gap: .5rem; }
-  .brand b { font-size: 1.05rem; }
+  .hero h1 { font-size: 2rem; }
+  .header .wrap { gap: .4rem; }
+  .brand b { font-size: 1rem; }
   .header .call-short { padding-inline: .7rem; gap: .4rem; }
   .bar { font-size: .6875rem; }
 }

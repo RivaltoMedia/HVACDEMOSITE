@@ -16,7 +16,7 @@ The header and footer are repeated on all five pages, so a menu change has to be
 - [ ] Set `demo: false` in `settings.js`. This hides the fictional-business notices.
 - [ ] Delete `<meta name="robots" content="noindex, nofollow">` from all five pages, so search engines can list the site.
 - [ ] Find and replace the sample name, phone and email in the `.html` files too. Link previews and some search engines read those before `settings.js` runs.
-- [ ] Change the `og:image` line on each page to a full web address, starting with `https://`.
+- [ ] Change the `og:url` and `og:image` lines on each page to the new web address. They control the preview people see when the link is shared, and currently point to `rivaltomedia.github.io/HVACDEMOSITE`. Replace `images/share.jpg` too, because it shows this demo's home page (1200 x 630 pixels).
 - [ ] **Connect the request form.** It doesn't send anything yet, even with demo mode off. It needs a form service or the client's booking system.
 - [ ] Add the client's real license, insurance and review links to the About page. That table only shows in demo mode, so remove `data-demo` from its section.
 - [ ] Have the client confirm every promise, price, discount and technical claim.

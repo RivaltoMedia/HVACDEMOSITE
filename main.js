@@ -176,8 +176,15 @@
       "uneven": "Some rooms never get comfortable.",
       "dry-air": "The air is very dry indoors."
     };
-    if (ISSUES[q.get("issue")]) form.details.value = ISSUES[q.get("issue")];
-    if (q.get("issue") === "no-heat") form.urgency.value = "No heat or no cooling now";
+    var ISSUE_SERVICE = {
+      "no-heat": "furnace", "cool-air": "furnace", "no-cooling": "ac",
+      "noise": "other", "uneven": "airflow", "dry-air": "air-quality"
+    };
+    if (ISSUES[q.get("issue")]) {
+      form.details.value = ISSUES[q.get("issue")];
+      form.service.value = ISSUE_SERVICE[q.get("issue")];
+    }
+    if (q.get("issue") === "no-heat" || q.get("issue") === "no-cooling") form.urgency.value = "No heat or no cooling now";
 
     var rules = {
       name: function (v) { return v ? "" : "Enter your name."; },
@@ -207,7 +214,12 @@
       }
     };
     var tried = false;
-    var check = function (name) { var m = rules[name](form[name].value.trim()); setError(name, m); return !m; };
+    var check = function (name) {
+      var m = rules[name](form[name].value.trim());
+      setError(name, m);
+      if (!summary.hidden && !$(".error", form)) summary.hidden = true;
+      return !m;
+    };
 
     Object.keys(rules).forEach(function (n) {
       form[n].addEventListener("blur", function () { if (tried || form[n].value.trim()) check(n); });
