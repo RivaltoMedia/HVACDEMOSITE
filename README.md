@@ -16,12 +16,22 @@ The header and footer are repeated on all five pages, so a menu change has to be
 - [ ] Set `demo: false` in `settings.js`. This hides the fictional-business notices.
 - [ ] Delete `<meta name="robots" content="noindex, nofollow">` from all five pages, so search engines can list the site.
 - [ ] Find and replace the sample name, phone and email in the `.html` files too. Link previews and some search engines read those before `settings.js` runs.
-- [ ] Change the `og:url` and `og:image` lines on each page to the new web address. They control the preview people see when the link is shared, and currently point to `rivaltomedia.github.io/HVACDEMOSITE`. Replace `images/share.jpg` too, because it shows this demo's home page (1200 x 630 pixels).
+- [ ] Change the `og:url` and `og:image` lines on each page to the new web address. They control the preview people see when the link is shared, and currently point to `hvac.rivaltomedia.com`. Replace `images/share.jpg` too, because it shows this demo's home page (1200 x 630 pixels).
 - [ ] **Connect the request form.** It doesn't send anything yet, even with demo mode off. It needs a form service or the client's booking system.
 - [ ] Add the client's real license, insurance and review links to the About page. That table only shows in demo mode, so remove `data-demo` from its section.
 - [ ] Have the client confirm every promise, price, discount and technical claim.
 
-## Put it on GitHub Pages
 
-Upload this folder to a repository, then go to **Settings > Pages** and choose the main branch.
-The site works from any folder because all its links are relative.
+## Put it online (Cloudflare)
+
+This demo is published by Cloudflare from its GitHub repository, at **https://hvac.rivaltomedia.com/**. The repository can be private: Cloudflare reads it directly.
+
+- `wrangler.jsonc` holds the Cloudflare settings. The Worker is named `hvac-demo`, and the name must match the project in the Cloudflare dashboard.
+- `.assetsignore` keeps the README, notes and settings files from being published as web pages.
+
+To set it up:
+1. Upload everything inside this folder to the repository (Ctrl + A, then drag in), and commit.
+2. In Cloudflare, go to **Workers & Pages > Create application > Import a repository**. Pick the repository, name the project `hvac-demo`, leave the build command empty, and keep the deploy command as `npx wrangler deploy`.
+3. When the deploy finishes, open the Worker, go to **Settings > Domains & Routes > Add > Custom domain**, and enter `hvac.rivaltomedia.com`.
+
+After that, every commit to the repository updates the live demo.
